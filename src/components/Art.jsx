@@ -17,7 +17,7 @@ const Art = () => {
   return (
     <div id="art">
       <div className="section-header">
-        <span className="section-title">/ art</span>
+        <span className="section-title">3. art</span>
         <Link to="/art" className="explore-link">
           Explore collection
         </Link>

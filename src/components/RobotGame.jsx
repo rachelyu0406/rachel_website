@@ -15,12 +15,20 @@ const BLOCK_H        = 8;
 const SPAWN_INTERVAL = 22;
 const CELL_COUNT     = 5;
 
+function themeColor(name, fallback) {
+  if (typeof window === "undefined") return fallback;
+  return (
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() ||
+    fallback
+  );
+}
+
 function drawBlob(ctx, x, y, frame, onGround, isIdle) {
-  const B  = "#ccd6f6";
-  const D  = "#8892b0";
-  const EY = "#0a192f";
-  const SH = "#64ffda";
-  const CK = "#64ffda";
+  const B = themeColor("--lightest-slate", "#2e0705");
+  const D = themeColor("--slate", "#2e0705");
+  const EY = themeColor("--navy", "#f8cac8");
+  const SH = themeColor("--green-bright", "#9f62d5");
+  const CK = themeColor("--green-bright", "#9f62d5");
 
   ctx.save();
   ctx.translate(Math.round(x), Math.round(y));
@@ -72,17 +80,22 @@ function drawBlob(ctx, x, y, frame, onGround, isIdle) {
 
 function drawBlock(ctx, bx, by, bw, alpha = 1) {
   if (alpha <= 0) return;
+  const blockColor = themeColor("--light-navy", "#e6b479");
+  const accentColor = themeColor("--green-bright", "#9f62d5");
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.fillStyle = "rgba(0,0,0,0.18)";
   ctx.fillRect(bx + 2, by + BLOCK_H, bw - 2, 3);
-  ctx.fillStyle = "#112240";
+  ctx.fillStyle = blockColor;
   ctx.fillRect(bx, by, bw, BLOCK_H);
-  ctx.fillStyle = "rgba(100,255,218,0.6)";
+  ctx.globalAlpha = alpha * 0.6;
+  ctx.fillStyle = accentColor;
   ctx.fillRect(bx, by, bw, 2);
-  ctx.fillStyle = "rgba(100,255,218,0.09)";
+  ctx.globalAlpha = alpha * 0.12;
+  ctx.fillStyle = accentColor;
   for (let px = bx + 6; px < bx + bw - 3; px += 10)
     ctx.fillRect(px, by + 3, 2, 2);
+  ctx.globalAlpha = alpha;
   ctx.fillStyle = "rgba(0,0,0,0.22)";
   ctx.fillRect(bx, by + BLOCK_H - 1, bw, 1);
   ctx.restore();
@@ -96,17 +109,20 @@ function drawBrainCell(ctx, ex, ey, scrollY, idx) {
   const bob = Math.sin(t) * 2;
   const cx  = Math.round(ex + 6);
   const cy  = Math.round(sy + bob + 7);
+  const glowColor = themeColor("--green-bright", "#9f62d5");
+  const cellColor = themeColor("--yellow", "#57c3c7");
+  const shineColor = themeColor("--navy", "#f8cac8");
 
   ctx.save()
 
   ctx.globalAlpha = 0.12 + 0.06 * Math.sin(t * 1.6);
-  ctx.fillStyle = "#9060c0";
+  ctx.fillStyle = glowColor;
   ctx.beginPath();
   ctx.ellipse(cx, cy, 14, 17, 0, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.globalAlpha = 0.88;
-  ctx.fillStyle = "#bf9fd4";
+  ctx.fillStyle = cellColor;
   const DN = [
     [0,    -8.5, 2,   3.5],
     [-5.5, -6,   2.5, 2  ],
@@ -122,12 +138,12 @@ function drawBrainCell(ctx, ex, ey, scrollY, idx) {
     ctx.fill();
   });
 
-  ctx.fillStyle = "#bf9fd4";
+  ctx.fillStyle = cellColor;
   ctx.beginPath();
   ctx.ellipse(cx, cy, 5.5, 6.5, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "#edddf8";
+  ctx.fillStyle = shineColor;
   ctx.beginPath();
   ctx.ellipse(cx - 1.5, cy - 2, 2, 2.5, -0.3, 0, Math.PI * 2);
   ctx.fill();

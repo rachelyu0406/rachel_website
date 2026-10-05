@@ -3,7 +3,7 @@ import { Container, Nav, Navbar } from "react-bootstrap";
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import BorderColorIcon from "@mui/icons-material/BorderColor";
+import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import "../styles/NavBar.css";
 
 const NavBar = () => {
@@ -44,8 +44,7 @@ const NavBar = () => {
             <Nav.Link href="/#intro">Home</Nav.Link>
             <Nav.Link href="/#about">About</Nav.Link>
             <Nav.Link href="/#experience">Experience</Nav.Link>
-            <Nav.Link href="/#projects">Software</Nav.Link>
-            <Nav.Link href="/#hardware-projects">Hardware</Nav.Link>
+            <Nav.Link href="/#projects">Projects</Nav.Link>
             <Nav.Link href="/#art">Art</Nav.Link>
           </Nav>
           <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
@@ -61,8 +60,8 @@ const NavBar = () => {
             >
               <LinkedInIcon style={{ fontSize: 21 }} />
             </Nav.Link>
-            <Nav.Link href="#" title="Medium coming soon">
-              <BorderColorIcon style={{ fontSize: 20 }} />
+            <Nav.Link href="tel:+19196145730" title="Call Rachel">
+              <PhoneRoundedIcon style={{ fontSize: 20 }} />
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>

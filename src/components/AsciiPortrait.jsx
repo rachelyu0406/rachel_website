@@ -174,6 +174,10 @@ const AsciiPortrait = () => {
       ctx.font = `${fontSize}px monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
+      const accentColor =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--green-bright")
+          .trim() || "#9f62d5";
 
       particles.forEach((p) => {
         const particleTime = elapsed - p.delay;
@@ -232,9 +236,12 @@ const AsciiPortrait = () => {
         p.x += p.vx;
         p.y += p.vy;
 
-        ctx.fillStyle = `rgba(100, 255, 218, ${p.currentAlpha})`;
+        ctx.globalAlpha = Math.min(1, Math.max(0, p.currentAlpha));
+        ctx.fillStyle = accentColor;
         ctx.fillText(p.char, p.x, p.y);
       });
+
+      ctx.globalAlpha = 1;
     };
 
     const handleMouseMove = (e) => {

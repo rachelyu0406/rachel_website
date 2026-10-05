@@ -8,7 +8,7 @@ const Experience = () => {
     <div id="experience">
       <FadeInSection>
         <div className="section-header ">
-          <span className="section-title">/ experience</span>
+          <span className="section-title">1. experience</span>
         </div>
         <JobList />
       </FadeInSection>

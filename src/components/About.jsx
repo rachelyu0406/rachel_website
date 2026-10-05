@@ -5,10 +5,12 @@ import FadeInSection from "./FadeInSection";
 const About = () => {
   const one = (
     <p>
-      I am currently a <b>Software Engineer Intern</b> at
-      <a href="https://www.ncrvoyix.com/"> NCR Voyix</a>, where I build AI
-      infrastructure, turning agent configurations into deployable backend
-      services. Previously, I worked on{" "}
+      I am currently a{" "}
+      <a href="https://www.ncrvoyix.com/">
+        <b>Software Engineer Intern</b> at NCR Voyix
+      </a>
+      , where I build AI infrastructure, turning agent configurations into
+      deployable backend services. Previously, I worked on{" "}
       <a href="https://bigdata.duke.edu/projects/deep-multi-modal-detection-of-early-alzheimers/">
         machine learning research at Duke University
       </a>
@@ -37,7 +39,7 @@ const About = () => {
     <div id="about">
       <FadeInSection>
         <div className="section-header ">
-          <span className="section-title">/ about me</span>
+          <span className="section-title">0. about me</span>
         </div>
         <div className="about-content">
           <div className="about-description">
@@ -51,9 +53,6 @@ const About = () => {
               ))}
             </ul>
             {two}
-          </div>
-          <div className="about-image">
-            <img alt="Rachel Yu" src={"/assets/me2.jpg"} />
           </div>
         </div>
       </FadeInSection>

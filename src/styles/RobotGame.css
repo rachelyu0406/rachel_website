@@ -28,8 +28,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(10, 25, 47, 0.85);
-  border: 1px solid rgba(136, 146, 176, 0.35);
+  background: var(--navy);
+  border: 1px solid var(--lightest-navy);
   color: var(--slate);
   font-size: 12px;
   font-style: italic;
@@ -52,8 +52,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(10, 25, 47, 0.85);
-  border: 1px solid rgba(136, 146, 176, 0.35);
+  background: var(--navy);
+  border: 1px solid var(--lightest-navy);
   border-radius: 20px;
   color: var(--slate);
   font-family: "NTR", sans-serif;
@@ -72,7 +72,7 @@
 .game-toggle-btn.game-toggle-btn--on {
   border-color: var(--green-bright);
   color: var(--green-bright);
-  background: rgba(100, 255, 218, 0.07);
+  background: var(--green-tint);
 }
 
 .game-toggle-dot {
@@ -93,8 +93,8 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  background: rgba(10, 25, 47, 0.93);
-  border: 1px solid rgba(100, 255, 218, 0.28);
+  background: var(--navy);
+  border: 1px solid var(--green-bright);
   border-radius: 10px;
   padding: 12px 16px 11px;
   min-width: 175px;
@@ -125,8 +125,8 @@
 
 .robot-game-key {
   display: inline-block;
-  background: rgba(100, 255, 218, 0.07);
-  border: 1px solid rgba(100, 255, 218, 0.22);
+  background: var(--green-tint);
+  border: 1px solid var(--green-bright);
   border-radius: 4px;
   padding: 1px 6px;
   font-size: 11px;
@@ -142,7 +142,7 @@
   color: var(--slate);
   margin-top: 9px;
   padding-top: 7px;
-  border-top: 1px solid rgba(100, 255, 218, 0.1);
+  border-top: 1px solid var(--lightest-navy);
 }
 
 .robot-game-info-close {
@@ -165,8 +165,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(10, 25, 47, 0.95);
-  border: 1px solid rgba(136, 146, 176, 0.28);
+  background: var(--navy);
+  border: 1px solid var(--lightest-navy);
   border-radius: 12px;
   padding: 30px 48px;
   z-index: 901;
@@ -177,10 +177,10 @@
 }
 
 .robot-game-status--won {
-  border-color: rgba(191, 159, 212, 0.45);
+  border-color: var(--green-bright);
 }
 .robot-game-status--dead {
-  border-color: rgba(255, 100, 100, 0.35);
+  border-color: var(--lightest-navy);
 }
 
 .robot-game-status-title {
@@ -190,10 +190,10 @@
   margin-bottom: 5px;
 }
 .robot-game-status--won .robot-game-status-title {
-  color: #bf9fd4;
+  color: var(--green-bright);
 }
 .robot-game-status--dead .robot-game-status-title {
-  color: #ff6b6b;
+  color: var(--lightest-navy);
 }
 
 .robot-game-status-sub {
@@ -215,7 +215,7 @@
   transition: background 0.2s, transform 0.15s;
 }
 .robot-game-status-btn:hover {
-  background: rgba(100, 255, 218, 0.07);
+  background: var(--green-tint);
   transform: translateY(-2px);
 }
 
@@ -251,8 +251,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(10, 25, 47, 0.85);
-  border: 1px solid rgba(191, 159, 212, 0.32);
+  background: var(--navy);
+  border: 1px solid var(--green-bright);
   border-radius: 20px;
   padding: 5px 14px 5px 11px;
   backdrop-filter: blur(8px);
@@ -263,8 +263,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #bf9fd4;
-  box-shadow: 0 0 6px rgba(144, 96, 192, 0.6);
+  background: var(--yellow);
+  box-shadow: 0 0 6px var(--yellow);
   flex-shrink: 0;
   animation: cell-glow 2s ease-in-out infinite;
 }
@@ -277,8 +277,8 @@
 }
 
 @keyframes cell-glow {
-  0%, 100% { box-shadow: 0 0 5px rgba(144, 96, 192, 0.5); }
-  50%       { box-shadow: 0 0 10px rgba(144, 96, 192, 0.9); }
+  0%, 100% { box-shadow: 0 0 5px var(--yellow); }
+  50%       { box-shadow: 0 0 10px var(--yellow); }
 }
 
 @media (max-width: 800px) {

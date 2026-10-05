@@ -26,7 +26,7 @@ const ArtGallery = () => {
         <Link to="/" className="back-button">
           <ArrowBackRoundedIcon />
         </Link>
-        <span className="section-title">/ art gallery</span>
+        <span className="section-title">0. art gallery</span>
       </div>
       <FadeInSection delay="200ms">
         <div className="gallery-description">
