@@ -3,9 +3,9 @@ import Intro from "./components/Intro";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Projects from "./components/Projects";
-import ProjectLog from "./components/ProjectLog";
 import Art from "./components/Art";
 import ArtGallery from "./components/ArtGallery";
+import Skills from "./components/Skills";
 import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
 import SidebarNav from "./components/SidebarNav";
@@ -36,12 +36,12 @@ function App() {
                 <Experience />
                 <Projects />
                 <Art />
+                <Skills />
                 <Credits />
               </>
             }
           />
           <Route path="/art" element={<ArtGallery />} />
-          <Route path="/hardware/:projectId" element={<ProjectLog />} />
         </Routes>
       </div>
     </div>

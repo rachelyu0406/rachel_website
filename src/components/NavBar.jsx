@@ -46,6 +46,7 @@ const NavBar = () => {
             <Nav.Link href="/#experience">Experience</Nav.Link>
             <Nav.Link href="/#projects">Projects</Nav.Link>
             <Nav.Link href="/#art">Art</Nav.Link>
+            <Nav.Link href="/#skills">Skills</Nav.Link>
           </Nav>
           <Nav className="ms-auto" onSelect={() => setExpanded(false)}>
             <Nav.Link href="mailto:rachelyu0406@gmail.com">

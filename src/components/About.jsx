@@ -26,15 +26,6 @@ const About = () => {
     </p>
   );
 
-  const techStack = [
-    "Python",
-    "C/C++",
-    "Go",
-    "TypeScript",
-    "React",
-    "PyTorch",
-  ];
-
   return (
     <div id="about">
       <FadeInSection>
@@ -44,14 +35,6 @@ const About = () => {
         <div className="about-content">
           <div className="about-description">
             {one}
-            {"Here are some technologies I have been working with:"}
-            <ul className="tech-stack">
-              {techStack.map((techItem, i) => (
-                <FadeInSection key={i} delay={(i + 1) * 100 + "ms"}>
-                  <li>{techItem}</li>
-                </FadeInSection>
-              ))}
-            </ul>
             {two}
           </div>
         </div>
